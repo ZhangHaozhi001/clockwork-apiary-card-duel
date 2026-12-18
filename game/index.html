@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clockwork Apiary — a card duel in the brass hive</title>
+<link rel="stylesheet" href="css/table.css">
+</head>
+<body>
+<canvas id="motes" aria-hidden="true"></canvas>
+<main id="stage">
+  <header id="topbar">
+    <div class="brand"><span class="gear" aria-hidden="true">&#9881;</span>
+      <div><h1>Clockwork Apiary</h1><p>a card duel in the brass hive</p></div>
+    </div>
+    <div id="roundBox">Round <b id="roundNo">1</b> &middot; Chain <b id="chainNo">0</b></div>
+    <div class="topBtns">
+      <button id="helpBtn" type="button">How to play (H)</button>
+      <button id="soundBtn" type="button">Sound: on</button>
+      <button id="restartBtn" type="button">New duel</button>
+    </div>
+  </header>
+
+  <section id="foeRow" aria-label="Opponent">
+    <div class="portrait foePortrait" id="foePortrait">
+      <div class="portraitArt" aria-hidden="true">&#9819;</div>
+      <div class="portraitName">Vesper, Wasp Queen Automaton</div>
+      <div class="hpBar"><div id="foeHpFill"></div><span id="foeHpText">56 / 56 life</span></div>
+      <div class="statusLine" id="foeStatus"></div>
+    </div>
+    <div id="foeHand" aria-label="Opponent hand"></div>
+    <div id="intentBox" aria-label="Opponent intent">
+      <div class="intentLabel">Her next move</div>
+      <div id="intentCard"></div>
+      <div id="intentHint">Read it. Counter it.</div>
+    </div>
+  </section>
+
+  <section id="midRow">
+    <div id="deckBox">
+      <div class="pile" id="drawPile"><b id="deckCount">0</b><span>draw</span></div>
+      <div class="pile dim" id="discardPile"><b id="discardCount">0</b><span>spent</span></div>
+    </div>
+    <div id="tableCenter">
+      <div id="playedZone" aria-label="Last card played"></div>
+      <div id="banner" role="status"></div>
+    </div>
+    <div id="logBox" aria-label="Duel log"><ol id="logList"></ol></div>
+  </section>
+
+  <section id="heroRow" aria-label="Your side">
+    <div class="portrait heroPortrait" id="heroPortrait">
+      <div class="portraitArt" aria-hidden="true">&#9823;</div>
+      <div class="portraitName">You, Keeper of the Hive</div>
+      <div class="hpBar"><div id="heroHpFill"></div><span id="heroHpText">24 / 24 life</span></div>
+      <div class="statusLine" id="heroStatus"></div>
+      <div id="energyBox" aria-label="Energy"></div>
+    </div>
+    <div id="handWrap">
+      <div id="hand" aria-label="Your hand"></div>
+      <div id="handHint">Click a card, or press 1&ndash;8 then Enter. Same suit in a row: +2 power. Three-chain draws a card.</div>
+    </div>
+    <button id="endTurnBtn" type="button">End turn (E)<span>she strikes next</span></button>
+  </section>
+</main>
+
+<div id="titleScreen" class="overlay">
+  <div class="panel titlePanel">
+    <div class="titleGear" aria-hidden="true">&#9881;</div>
+    <h2>Clockwork Apiary</h2>
+    <p class="tagline">The brass hive has wound itself into a temper.<br>
+    Duel Vesper, the Wasp Queen Automaton, card for card.</p>
+    <div class="suitLegend">
+      <span class="suit gearSuit">&#9881; Gear &mdash; strike &amp; wax</span>
+      <span class="suit honeySuit">&#11044; Honey &mdash; mend &amp; draw</span>
+      <span class="suit wingSuit">&#9650; Wing &mdash; venom &amp; sap</span>
+      <span class="suit bloomSuit">&#10047; Bloom &mdash; thorns &amp; bloom</span>
+    </div>
+    <p class="rulesLine">Her next move is always face-up. Chain one suit for +2 power.<br>
+    First to bring the other to 0 life wins the hive.</p>
+    <button id="startBtn" type="button">Begin the duel</button>
+    <p class="keysLine">Mouse or keys 1&ndash;8 + Enter &middot; E ends turn &middot; H help</p>
+  </div>
+</div>
+
+<div id="endScreen" class="overlay hidden">
+  <div class="panel endPanel">
+    <div id="endArt" aria-hidden="true">&#9819;</div>
+    <h2 id="endTitle">The hive is yours</h2>
+    <p id="endText"></p>
+    <div id="endStats"></div>
+    <button id="againBtn" type="button">Duel again</button>
+  </div>
+</div>
+
+<div id="helpScreen" class="overlay hidden">
+  <div class="panel helpPanel">
+    <h2>How the duel works</h2>
+    <ul>
+      <li><b>Energy</b> refills each round and grows: 3, 3, 4, 4, 5, 5, 6. A card costs the number in its corner.</li>
+      <li><b>Chain:</b> play the same suit twice in a row and the second card gains +2 power. A three-chain also draws a card.</li>
+      <li><b>Wax</b> is a shield that soaks damage first. <b>Venom</b> ticks at the start of the victim's round. <b>Sap</b> makes the victim's next card cost +1. <b>Thorns</b> sting back at attackers.</li>
+      <li><b>Her intent</b> is face-up all round: shield before a big strike, sap her before a hex, race her when she mends.</li>
+      <li>Draw 2 each round (hand limit 8). When the draw pile empties, spent cards are reshuffled.</li>
+    </ul>
+    <button id="helpCloseBtn" type="button">Back to the duel</button>
+  </div>
+</div>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
